@@ -27,20 +27,42 @@ const initOptions = {
   }
 };
 
-// Database connection parameters:
-const config = {
-  host: 'localhost',
-  port: 5432,
-  database: 'PERN-Starter',
-  user: 'postgres',
-  password: process.env.db_password
-};
+function getNeonConnectionString() {
+  const connectionString = process.env.DATABASE_URL;
+
+  if (!connectionString) {
+    throw new Error(
+      'DATABASE_URL is required. Copy .env.example to .env and add the Neon connection string.'
+    );
+  }
+
+  let url;
+  try {
+    url = new URL(connectionString);
+  } catch {
+    throw new Error('DATABASE_URL must be a valid PostgreSQL connection string.');
+  }
+
+  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') {
+    throw new Error('DATABASE_URL must use the postgres or postgresql protocol.');
+  }
+
+  if (!url.hostname.endsWith('.neon.tech')) {
+    throw new Error('DATABASE_URL must point to a Neon Postgres endpoint.');
+  }
+
+  if (!url.searchParams.has('sslmode')) {
+    url.searchParams.set('sslmode', 'verify-full');
+  }
+
+  return url.toString();
+}
 
 // Load and initialize pg-promise:
 const pgp = require('pg-promise')(initOptions);
 
 // Create the database instance:
-const db = pgp(process.env.DATABASE_URL || config);
+const db = pgp(getNeonConnectionString());
 
 // Load and initialize optional diagnostics:
 const diagnostics = require('./diagnostics');

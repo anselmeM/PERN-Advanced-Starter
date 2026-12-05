@@ -5,12 +5,6 @@ const router = express.Router();
 
 const db = require('../db');
 
-// create table Users:
-GET('/create', () => db.users.create());
-
-// add some initial records:
-GET('/init', () => db.users.init());
-
 // // remove all records from the table:
 // GET('/empty', () => db.users.empty());
 //

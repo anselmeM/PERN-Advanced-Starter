@@ -2,8 +2,8 @@
 
 import React, { Component } from "react";
 import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
-import Paper from '@material-ui/core/Paper';
+import { withStyles } from '@mui/styles';
+import Paper from '@mui/material/Paper';
 import GridContainer from "components/Grid/GridContainer.jsx";
 import GridItem from "components/Grid/GridItem.jsx";
 

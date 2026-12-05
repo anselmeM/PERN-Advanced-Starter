@@ -230,6 +230,7 @@ export {
   infoColor,
   roseColor,
   grayColor,
+  blackColor,
   primaryBoxShadow,
   infoBoxShadow,
   successBoxShadow,

@@ -3,8 +3,8 @@ import React from "react";
 import PropTypes from "prop-types";
 
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
-import LinearProgress from "@material-ui/core/LinearProgress";
+import { makeStyles } from "@mui/styles";
+import LinearProgress from "@mui/material/LinearProgress";
 // core components
 import styles from "assets/jss/material-kit-react/components/customLinearProgressStyle.js";
 
@@ -12,7 +12,7 @@ const useStyles = makeStyles(styles);
 
 export default function CustomLinearProgress(props) {
   const classes = useStyles();
-  const { color, ...rest } = props;
+  const { color = "gray", ...rest } = props;
   return (
     <LinearProgress
       {...rest}
@@ -23,10 +23,6 @@ export default function CustomLinearProgress(props) {
     />
   );
 }
-
-CustomLinearProgress.defaultProps = {
-  color: "gray"
-};
 
 CustomLinearProgress.propTypes = {
   color: PropTypes.oneOf([

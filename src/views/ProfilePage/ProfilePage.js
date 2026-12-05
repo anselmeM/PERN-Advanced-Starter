@@ -2,11 +2,11 @@ import React from "react";
 // nodejs library that concatenates classes
 import classNames from "classnames";
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@mui/styles";
 // @material-ui/icons
-import Camera from "@material-ui/icons/Camera";
-import Palette from "@material-ui/icons/Palette";
-import Favorite from "@material-ui/icons/Favorite";
+import Camera from "@mui/icons-material/Camera";
+import Palette from "@mui/icons-material/Palette";
+import Favorite from "@mui/icons-material/Favorite";
 // core components
 import Footer from "components/Footer/Footer.js";
 import Button from "components/CustomButtons/Button.js";

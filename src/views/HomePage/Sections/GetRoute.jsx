@@ -5,8 +5,8 @@ import { connect } from "react-redux";
 import { addUser } from "store/actions/index";
 import axios from 'axios';
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
-import CircularProgress from '@material-ui/core/CircularProgress';
+import { makeStyles } from "@mui/styles";
+import CircularProgress from '@mui/material/CircularProgress';
 
 import { title, primaryColor, grayColor } from "assets/jss/material-kit-react.js"
 

@@ -5,8 +5,8 @@ import PropTypes from "prop-types";
 import classNames from "classnames";
 
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
-import Button from "@material-ui/core/Button";
+import { makeStyles } from "@mui/styles";
+import Button from "@mui/material/Button";
 
 import styles from "assets/jss/material-kit-react/components/paginationStyle.js";
 
@@ -14,7 +14,7 @@ const useStyles = makeStyles(styles);
 
 export default function Pagination(props) {
   const classes = useStyles();
-  const { pages, color } = props;
+  const { pages, color = "primary" } = props;
   return (
     <ul className={classes.pagination}>
       {pages.map((prop, key) => {
@@ -43,10 +43,6 @@ export default function Pagination(props) {
     </ul>
   );
 }
-
-Pagination.defaultProps = {
-  color: "primary"
-};
 
 Pagination.propTypes = {
   pages: PropTypes.arrayOf(

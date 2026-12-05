@@ -3,12 +3,11 @@ import React from "react";
 import classNames from "classnames";
 // nodejs library to set properties for components
 import PropTypes from "prop-types";
-import SwipeableViews from "react-swipeable-views";
 
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
-import Tabs from "@material-ui/core/Tabs";
-import Tab from "@material-ui/core/Tab";
+import { makeStyles } from "@mui/styles";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
 
 // core components
 import GridContainer from "components/Grid/GridContainer.js";
@@ -19,15 +18,12 @@ import styles from "assets/jss/material-kit-react/components/navPillsStyle.js";
 const useStyles = makeStyles(styles);
 
 export default function NavPills(props) {
-  const [active, setActive] = React.useState(props.active);
+  const { active: initialActive = 0, tabs, direction, color = "primary", horizontal, alignCenter } = props;
+  const [active, setActive] = React.useState(initialActive);
   const handleChange = (event, active) => {
     setActive(active);
   };
-  const handleChangeIndex = index => {
-    setActive(index);
-  };
   const classes = useStyles();
-  const { tabs, direction, color, horizontal, alignCenter } = props;
   const flexContainerClasses = classNames({
     [classes.flexContainer]: true,
     [classes.horizontalDisplay]: horizontal !== undefined
@@ -71,19 +67,9 @@ export default function NavPills(props) {
   );
   const tabContent = (
     <div className={classes.contentWrapper}>
-      <SwipeableViews
-        axis={direction === "rtl" ? "x-reverse" : "x"}
-        index={active}
-        onChangeIndex={handleChangeIndex}
-      >
-        {tabs.map((prop, key) => {
-          return (
-            <div className={classes.tabContent} key={key}>
-              {prop.tabContent}
-            </div>
-          );
-        })}
-      </SwipeableViews>
+      <div className={classes.tabContent} dir={direction}>
+        {tabs[active].tabContent}
+      </div>
     </div>
   );
   return horizontal !== undefined ? (
@@ -98,11 +84,6 @@ export default function NavPills(props) {
     </div>
   );
 }
-
-NavPills.defaultProps = {
-  active: 0,
-  color: "primary"
-};
 
 NavPills.propTypes = {
   // index of the default active pill

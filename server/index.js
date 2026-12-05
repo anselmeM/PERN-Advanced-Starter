@@ -1,27 +1,26 @@
 /* eslint-disable */
 
 const express = require('express');
-const RateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const helmet = require('helmet');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const app = express();
 
-// Set env variables in dev env
-if (app.get('env') == 'development') require('dotenv').config();
+require('dotenv').config();
 
 // Import DB
 const db = require('./db');
 
 // config
 const PORT = process.env.PORT || 3000;
-app.enable('trust proxy');
+app.set('trust proxy', 1);
 
 // rate limit config
-var apiLimiter = new RateLimit({
+const apiLimiter = rateLimit({
   windowMs: 15*60*1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests
-  delayMs: 0 // disabled until limit is met
+  limit: 100, // limit each IP to 100 requests
 });
 
 // middleware
@@ -35,24 +34,52 @@ app.use(helmet({
     }
   },
 })); // header security
-app.use(cors()); // cross origin resources
+if (process.env.CORS_ORIGIN) {
+  app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
+}
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: false }));
-app.use(express.json({ limit: '300kb' }));
+app.use(express.json({ limit: '7mb' }));
 
 // serve static/build files
 app.use(express.static('dist'));
 
 // api controllers/routers
-const users = require('./routes/users');
-const products = require('./routes/products');
+const auth = require('./routes/auth');
+const inventory = require('./routes/inventory');
+const assets = require('./routes/assets');
+const customers = require('./routes/customers');
+const orders = require('./routes/orders');
+const suppliers = require('./routes/suppliers');
+const purchaseOrders = require('./routes/purchaseOrders');
 
-app.use('/api/users', users);
-app.use('/api/products', products);
+app.use('/api/auth', auth);
+app.use('/api/inventory', inventory);
+app.use('/api/assets', assets);
+app.use('/api/customers', customers);
+app.use('/api/orders', orders);
+app.use('/api/suppliers', suppliers);
+app.use('/api/purchase-orders', purchaseOrders);
 
 // test for client comm to server
 app.get('/api/hello', (req, res) => {
   res.send({ message: "Hello there!" });
 });
 
-// port listener and happy-happy report
-app.listen(PORT, () => console.log('Server OK'));
+app.use((error, req, res, next) => {
+  if (!error.status || error.status >= 500) {
+    console.error('Request failed:', error);
+  }
+  if (res.headersSent) {
+    return next(error);
+  }
+  return res.status(error.status || 500).json({
+    error: error.status ? error.message : 'An unexpected error occurred.'
+  });
+});
+
+if (require.main === module) {
+  app.listen(PORT, () => console.log('Server OK'));
+}
+
+module.exports = app;

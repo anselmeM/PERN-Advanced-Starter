@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import ReactMarkdown from 'react-markdown';
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@mui/styles";
 import axios from 'axios';
 // @material-ui/icons
 
@@ -62,7 +62,7 @@ export default function Readme() {
           </h4>
         </GridItem>
         <GridItem cs={12} sm={12} md={10} className={classes.markdown}>
-          <ReactMarkdown source={markdownDefault} />
+          <ReactMarkdown>{markdownDefault}</ReactMarkdown>
         </GridItem>
         <div className={classes.readMore}>
           <Button

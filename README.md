@@ -18,11 +18,15 @@ Here's a list of the other fun bits folded into this project:
 
 ## Using this project
 
-First, make sure you have have PostgreSQL installed and running. Visit [the PostgreSQL home page](https://www.postgresql.org/) for more info and to download the install file.
+This project uses [Neon](https://neon.tech/) for PostgreSQL. Create a Neon project and database branch before starting the application.
 
-Open a terminal window and create a new PG database:
+This project requires Node.js 20 or newer and npm 10 or newer.
 
-	$ createdb PERN-Starter
+Copy the environment template and replace `DATABASE_URL` with the connection string from the Neon console:
+
+	$ cp .env.example .env
+
+Use Neon's pooled endpoint for this Express application. Its hostname contains `-pooler`, and the URL should retain `channel_binding=require&sslmode=verify-full`.
 
 Then to get going using this starter app, first fork the repo:
 
@@ -37,7 +41,7 @@ Then clone the fork to your local machine:
 Hop into the project directory and install the dependencies:
 
 	$ cd PERN-Advanced-Starter
-	$ npm i
+	$ npm ci
 
 
 > ![audit report](https://raw.githubusercontent.com/tg970/PERN-Advanced-Starter/master/src/assets/img/Audit_2019-04-12.png)
@@ -55,26 +59,11 @@ And to build for deployment/production run:
 	$ npm run build
 	$ npm start
 
-Also don't forget that your API won't work unless you create a users table.
+Initialize the Neon schema and seed the starter data from your terminal:
 
-> Does this look familiar?
-> ![no tables](https://raw.githubusercontent.com/tg970/PERN-Advanced-Starter/master/src/assets/img/newdb.png)
+	$ npm run db:setup
 
-To do this hit the following route, either in your browser or with [Postman](https://www.getpostman.com/).
-
-http://localhost:3000/api/users/create  
-
-> Successful return:
-> ![null](https://raw.githubusercontent.com/tg970/PERN-Advanced-Starter/master/src/assets/img/null.png)
-
-If you want to seed use:
-
-http://localhost:3000/api/users/init
-
->  Successful return:
->![id's](https://raw.githubusercontent.com/tg970/PERN-Advanced-Starter/master/src/assets/img/ids.png)
-
-And if you don't have it: [json formatter for chrome.](https://github.com/callumlocke/json-formatter)
+The setup command is idempotent. Schema and seed operations are intentionally not exposed as public HTTP routes.
 
 ## What's happening under the hood
 

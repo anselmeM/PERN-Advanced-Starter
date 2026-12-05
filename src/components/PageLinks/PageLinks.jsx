@@ -3,14 +3,14 @@
 import React, { Component } from "react";
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { withStyles } from '@material-ui/core/styles';
-import Paper from '@material-ui/core/Paper';
+import { withStyles } from '@mui/styles';
+import Paper from '@mui/material/Paper';
 import GridContainer from "components/Grid/GridContainer.jsx";
 import GridItem from "components/Grid/GridItem.jsx";
-import LineStyle from '@material-ui/icons/LineStyle';
-import Fingerprint from '@material-ui/icons/Fingerprint';
-import FlightLanding from '@material-ui/icons/FlightLand';
-import Person from '@material-ui/icons/Person';
+import LineStyle from '@mui/icons-material/LineStyle';
+import Fingerprint from '@mui/icons-material/Fingerprint';
+import FlightLanding from '@mui/icons-material/FlightLand';
+import Person from '@mui/icons-material/Person';
 
 const styles = (theme) => ({
   root: {

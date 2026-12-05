@@ -19,7 +19,23 @@ module.exports = {
       },
       {
         test: /\.s[ac]ss$/i,
-        use: ["style-loader", "css-loader", "sass-loader"]
+        use: [
+          "style-loader",
+          "css-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: {
+                silenceDeprecations: [
+                  "import",
+                  "global-builtin",
+                  "slash-div",
+                  "color-functions"
+                ]
+              }
+            }
+          }
+        ]
       },
       {
         test: /\.css$/,
@@ -27,11 +43,11 @@ module.exports = {
       },
       {
         test: /\.(png|woff|woff2|eot|ttf|svg|jpg)$/,
-        use: "url-loader?limit=100000"
+        type: "asset"
       },
       {
         test: /\.(txt|md)$/,
-        use: 'raw-loader',
+        type: "asset/source"
       },
     ]
   },
@@ -44,12 +60,16 @@ module.exports = {
   },
   devServer: {
     port: 3001,
-    // open: true,
-    stats: 'minimal',
     historyApiFallback: true,
-    proxy: {
-      "/api": "http://localhost:3000"
-    }
+    devMiddleware: {
+      stats: "minimal"
+    },
+    proxy: [
+      {
+        context: ["/api"],
+        target: "http://localhost:3000"
+      }
+    ]
   },
   plugins: [
     new CleanWebpackPlugin(),
